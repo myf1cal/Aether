@@ -1,8 +1,8 @@
-build/
-dist/
-*.spec
-__pycache__/
-*.pyc
+/target
 settings.json
 benchmarks.json
-aether.ico
+Aether-1.0.0.zip
+*.ico
+*.pdb
+.DS_Store
+Thumbs.db
