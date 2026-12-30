@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="aether-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#33357d"/>
+    </linearGradient>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="128" ry="128" fill="url(#aether-bg)"/>
+  <line x1="256" y1="136" x2="150" y2="376" stroke="#ffffff" stroke-width="42" stroke-linecap="round"/>
+  <line x1="256" y1="136" x2="362" y2="376" stroke="#ffffff" stroke-width="42" stroke-linecap="round"/>
+  <line x1="192" y1="296" x2="320" y2="296" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+</svg>
