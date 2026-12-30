@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a crash, telemetry mismatch, or UI glitch in Aether
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Aether Version
+      placeholder: "v2.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+    validations:
+      required: true
+
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware (CPU / GPU / Sensor Apps)
+      placeholder: "Example: Ryzen 7 5800X, RTX 5060 Ti, HWiNFO64 running"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Aether
+        2. Go to ...
+        3. Click ...
+    validations:
+      required: true

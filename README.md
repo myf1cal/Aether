@@ -24,10 +24,11 @@
 
 [![Download aether.exe](https://img.shields.io/badge/Download_Latest-aether.exe_(~6_MB)-6366f1?style=for-the-badge&logo=rust&logoColor=white)](https://github.com/myf1cal/Aether/releases/latest/download/aether.exe)
 [![View Releases](https://img.shields.io/badge/All_Releases-v2.0.0-161820?style=for-the-badge&logo=github&logoColor=white)](https://github.com/myf1cal/Aether/releases)
+[![Changelog](https://img.shields.io/badge/Changelog-v2.0.0-161820?style=for-the-badge&logo=git&logoColor=white)](CHANGELOG.md)
 
 <br />
 
-[Features](#features) · [Download](#download) · [Hotkeys](#global-hotkeys) · [Tech Stack](#tech-stack) · [Build from Source](#building-from-source) · [Project Layout](#project-layout)
+[Features](#features) · [HUD & Gauges](#hud--home-preview) · [v1 vs v2](#v10-python-vs-v20-rust) · [Architecture](#architecture) · [Download](#download) · [Hotkeys](#global-hotkeys) · [Build](#building-from-source)
 
 </div>
 
@@ -39,6 +40,20 @@
 
 > [!NOTE]
 > Looking for the original Python (`v1.0.0`) implementation? It is preserved in the [`legacy-python`](https://github.com/myf1cal/Aether/tree/legacy-python) branch and [`v1.0.0`](https://github.com/myf1cal/Aether/releases/tag/v1.0.0) release.
+
+---
+
+## HUD & Home Preview
+
+<div align="center">
+  <img src="assets/hud-preview.svg" width="100%" alt="Aether Transparent HUD Overlay, Pulse Visualizer, and Circular Gauges" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="assets/themes-preview.svg" width="100%" alt="Aether Accent Themes: Indigo, Emerald, Rose, Mono" />
+</div>
 
 ---
 
@@ -55,11 +70,55 @@
 | **Built-in Benchmark** | 4-stage synthetic suite: multi-core CPU (SHA-256 + FP), RAM bandwidth, 256 MB sequential disk R/W, and VSync-free OpenGL GPU pipeline with persistent local history (`benchmarks.json`) and average comparisons. |
 | **Bilingual UI** | Instant **English / Russian** (`EN / RU`) localization configurable in Settings. |
 
-<br />
+---
 
-<div align="center">
-  <img src="assets/themes-preview.svg" width="100%" alt="Aether Accent Themes: Indigo, Emerald, Rose, Mono" />
-</div>
+## v1.0 (Python) vs v2.0 (Rust)
+
+| Metric / Feature | Aether v1.0 (`legacy-python`) | Aether v2.0 (Rust) |
+| --- | --- | --- |
+| Distribution | ~60 MB PyInstaller bundle | **~6.1 MB standalone native `.exe`** |
+| Cold Startup | ~2–3 seconds | **< 0.3 seconds** |
+| Transparent HUD Overlay | None | **Win32 `UpdateLayeredWindow` click-through HUD** |
+| Live FPS / Frametime Counter | None | **DXGI `IDXGIOutputDuplication` (zero copy)** |
+| CPU / Board Sensor Sources | WMI only | **HWiNFO + Afterburner + Core Temp + WMI + ACPI** |
+| Storage Analyzer | Disk Cleanup only | **Drive Health (SMART/WMI) + 4-thread Folder Scanner** |
+| Games Library | Static exe list | **Auto-discovered Steam / Epic / Recent + native icons** |
+| System Tray Menu | Standard OS popup | **Custom dark layered Win32 popup with live telemetry** |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources["Hardware & OS Sources"]
+        NVML["NVML FFI / nvidia-smi"]
+        SM["HWiNFO / Afterburner / CoreTemp"]
+        WMI["WMI / ACPI / Storage"]
+        DXGI["DXGI OutputDuplication"]
+        WIN["Win32 / NT / sysinfo"]
+    end
+
+    subgraph Workers["Background Threads"]
+        TEL["Telemetry Service (RwLock Snapshot)"]
+        FPS["DXGI FPS Counter"]
+        PING["TCP Ping Monitor"]
+        SCAN["Parallel Space & Game Scanners"]
+    end
+
+    subgraph Surfaces["Presentation Layer"]
+        UI["eframe / egui 60 FPS Main Window"]
+        HUD["Win32 Layered HUD Overlay"]
+        TRAY["Win32 Tray Icon, Hotkeys & Dark Menu"]
+    end
+
+    NVML & SM & WMI & WIN --> TEL
+    DXGI --> FPS
+    PING --> TEL
+    SCAN --> UI
+    TEL --> UI & HUD & TRAY
+    FPS --> UI & HUD
+```
 
 ---
 
@@ -70,6 +129,12 @@ No installer, Python runtime, or external DLLs required:
 1. Download **`aether.exe`** from the **[Latest Release](https://github.com/myf1cal/Aether/releases/latest)**.
 2. Run it directly on **Windows 10 / 11 (x64)**.
 3. Settings (`settings.json`) and benchmark history (`benchmarks.json`) are stored locally alongside the executable.
+
+Or download and launch in one line via PowerShell:
+
+```powershell
+iwr https://github.com/myf1cal/Aether/releases/latest/download/aether.exe -OutFile aether.exe; .\aether.exe
+```
 
 Start minimized directly to the system tray:
 
@@ -131,9 +196,13 @@ cargo test --release
 <summary>Expand directory tree</summary>
 
 ```text
+.github/
+├── ISSUE_TEMPLATE/     Bug report & feature request forms
+└── PULL_REQUEST_TEMPLATE.md
 assets/
 ├── aether-icon.svg     Vector app icon (1:1 with src/icon.rs)
 ├── header.svg          README hero banner
+├── hud-preview.svg     Animated transparent HUD & circular gauges preview
 └── themes-preview.svg  Accent themes showcase
 src/
 ├── main.rs             App shell, fonts, sidebar, entry point & tests
@@ -157,6 +226,8 @@ src/
 
 ---
 
-## License
+<div align="center">
 
-Released under the [MIT License](LICENSE).
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Report Bug](https://github.com/myf1cal/Aether/issues/new?template=bug_report.yml) · [Request Feature](https://github.com/myf1cal/Aether/issues/new?template=feature_request.yml) · [MIT License](LICENSE)
+
+</div>

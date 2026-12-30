@@ -1,0 +1,35 @@
+name: Feature Request
+description: Suggest a new telemetry metric, HUD option, or utility
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Feature Description
+      description: Describe the feature and how it would fit into Aether.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dashboard / UI
+        - Transparent HUD Overlay
+        - Hardware Sensors
+        - Gaming Mode / Turbo
+        - Storage / System Tools
+        - Benchmark
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Context
+      description: Mockups, Win32/sensor APIs, or use cases.
+    validations:
+      required: false
