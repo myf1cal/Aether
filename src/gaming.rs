@@ -120,7 +120,6 @@ pub struct GamingSnapshot {
 }
 
 impl GamingSnapshot {
-    /// Unified deduplicated library combining auto-discovered PC games and user custom entries.
     pub fn library_items(&self) -> Vec<GameLibraryItem> {
         let mut by_exe: HashMap<String, GameLibraryItem> = HashMap::new();
 
@@ -312,7 +311,6 @@ impl GamingService {
                 changed = true;
             }
         }
-        // Re-enable if user explicitly adds it
         if guard.disabled_games.iter().any(|d| d == &cleaned) {
             guard.disabled_games.retain(|d| d != &cleaned);
             changed = true;
@@ -380,8 +378,6 @@ impl GamingService {
         win_sys::get_active_power_plan()
     }
 
-    /// Called every telemetry tick. Tracks live active game stats and auto-restores
-    /// the Windows power plan after a game closes if Turbo Boost was active.
     pub fn on_telemetry_tick(
         &self,
         active_game: Option<&str>,

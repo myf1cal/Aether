@@ -288,7 +288,6 @@ fn dir_size_live(
     total
 }
 
-/// Parallel heavy-folder analyzer with live progress reporting & incremental top-12 streaming.
 pub fn run_drive_space_scan(
     drive_mount: &str,
     cancel: &AtomicBool,
@@ -413,7 +412,6 @@ pub fn run_drive_space_scan(
     let worker_count = 4usize.min(total_targets);
 
     std::thread::scope(|s| {
-        // Periodic lightweight ticker to flush live file/byte counters to UI every 120ms
         let ticker_h = s.spawn(|| {
             while !workers_done.load(Ordering::Relaxed) && !cancel.load(Ordering::Relaxed) {
                 std::thread::sleep(Duration::from_millis(120));

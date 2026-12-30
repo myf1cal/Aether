@@ -40,8 +40,8 @@ const WM_TRAY_SHUTDOWN: u32 = WM_APP + 4;
 const WM_TRAY_UPDATE_HOTKEYS: u32 = WM_APP + 5;
 
 const ID_TRAY_ICON: u32 = 1001;
-const ID_HK_TOGGLE_WIN: i32 = 3001; // Ctrl+Shift+A
-const ID_HK_TOGGLE_HUD: i32 = 3002; // Ctrl+Shift+M
+const ID_HK_TOGGLE_WIN: i32 = 3001;
+const ID_HK_TOGGLE_HUD: i32 = 3002;
 
 const SHADOW_PAD: i32 = 10;
 const CARD_W: i32 = 258;

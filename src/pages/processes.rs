@@ -19,7 +19,6 @@ pub fn draw_processes(
     let accent = uictx.accent;
     section_header(ui, tr(lang, "procs_title"), uictx.anim, 0);
 
-    // Clear stale kill confirmation after 3.5s
     if let Some((_, until)) = state.confirm_kill {
         if Instant::now() > until {
             state.confirm_kill = None;

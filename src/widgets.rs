@@ -400,8 +400,6 @@ impl HeartbeatMonitor {
         0.0
     }
 
-    /// Paints the clean textless CPU-reactive pulse visualizer and returns `Some(new_mode)`
-    /// if the user clicked to switch visual style.
     pub fn update_and_paint(
         &mut self,
         ui: &mut Ui,
@@ -421,10 +419,6 @@ impl HeartbeatMonitor {
             self.last_step = now;
             self.wave_time += elapsed_ms * 0.001;
 
-            // Strongly CPU-dependent cadence & amplitude:
-            // Idle (5%): slow relaxed ~0.65 beats/s, gentle 38% amplitude
-            // Medium (50%): energetic ~1.7 beats/s, 72% amplitude
-            // Heavy (95%): rapid ~3.3 beats/s, full 100% sharp peaks
             let beats_per_sec = 0.55 + load_n * 2.85;
             let phase_step = beats_per_sec * 0.022;
             let amp = 0.34 + load_n.sqrt() * 0.66;

@@ -170,7 +170,6 @@ fn run_dxgi_fps_loop(
         }
 
         let Some((_device, dupl)) = create_duplication() else {
-            // Retry slowly if desktop session locked or unavailable
             std::thread::sleep(Duration::from_millis(600));
             continue;
         };
@@ -192,7 +191,6 @@ fn run_dxgi_fps_loop(
                         true
                     };
 
-                    // Release immediately without copying pixel data
                     drop(res);
                     unsafe {
                         let _ = dupl.ReleaseFrame();
@@ -209,9 +207,7 @@ fn run_dxgi_fps_loop(
                 Err(e) => {
                     let code = e.code();
                     if code == DXGI_ERROR_WAIT_TIMEOUT {
-                        // Normal idle timeout
                     } else if code == DXGI_ERROR_ACCESS_LOST {
-                        // Mode switch / UAC / exclusive fullscreen transition — recreate cleanly
                         break;
                     } else {
                         std::thread::sleep(Duration::from_millis(150));
@@ -237,7 +233,6 @@ fn run_dxgi_fps_loop(
                     ema_fps = None;
                     *snapshot.lock() = FpsSnapshot::default();
                 } else {
-                    // Use actual span if < 1s since first sample for snappy initial readout
                     let raw_fps = count as f64;
                     let smoothed = match ema_fps {
                         Some(prev) if (raw_fps - prev).abs() < 25.0 => prev * 0.55 + raw_fps * 0.45,

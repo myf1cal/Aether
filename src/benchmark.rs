@@ -207,7 +207,6 @@ fn cpu_worker(duration: Duration, seed: usize) -> u64 {
 
     while Instant::now() < end {
         for _ in 0..40 {
-            // Hash 2 KB buffer mixed with previous digest (realistic crypto + FP load)
             payload[..32].copy_from_slice(&digest);
             digest = Sha256::digest(&payload).into();
             acc = acc.sin() + (acc * 1.1).cos() + 1.5;
@@ -234,7 +233,6 @@ pub fn run_cpu_bench() -> (i64, String, f64) {
     let elapsed = t0.elapsed().as_secs_f64().max(0.1);
     let ops_per_sec = total_ops as f64 / elapsed;
     let kops = ops_per_sec / 1000.0;
-    // Calibrated so modern multi-core CPUs score smoothly (~5,000-8,000 pts on 8C/16T)
     let score = (ops_per_sec / 2200.0).round() as i64;
     let kops_round = (kops * 100.0).round() / 100.0;
     (
@@ -245,19 +243,18 @@ pub fn run_cpu_bench() -> (i64, String, f64) {
 }
 
 pub fn run_ram_bench() -> (i64, String, f64) {
-    let size = 64 * 1024 * 1024; // 64 MB
+    let size = 64 * 1024 * 1024;
     let mut src: Vec<u8> = (0..size)
         .map(|i: usize| (i.wrapping_mul(31).wrapping_add(17)) as u8)
         .collect();
     let mut dst = vec![0u8; size];
 
-    // Warmup copy (commit physical pages)
     unsafe {
         std::ptr::copy_nonoverlapping(black_box(src.as_ptr()), black_box(dst.as_mut_ptr()), size);
     }
     black_box(dst[0]);
 
-    let passes = 32usize; // 2 GB total transfer
+    let passes = 32usize;
     let t0 = Instant::now();
     for p in 0..passes {
         let idx = (p * 4096) % size;
@@ -289,8 +286,8 @@ impl Drop for TempFileGuard {
 }
 
 pub fn run_disk_bench() -> (i64, String, f64, f64) {
-    let chunk_size = 4 * 1024 * 1024; // 4 MB
-    let chunks_count = 64usize; // 256 MB total
+    let chunk_size = 4 * 1024 * 1024;
+    let chunks_count = 64usize;
     let mut chunk = vec![0u8; chunk_size];
 
     let mut state: u64 = 0xA37E_5B1D_2026_9C4F;
@@ -428,7 +425,6 @@ fn try_opengl_gpu_bench() -> Option<(i64, String, f64)> {
             return None;
         }
 
-        // Disable VSync on the hidden benchmark context if supported
         if let Some(proc_ptr) = wglGetProcAddress(s!("wglSwapIntervalEXT")) {
             let swap_interval: unsafe extern "system" fn(i32) -> i32 =
                 std::mem::transmute(proc_ptr);
@@ -473,7 +469,6 @@ pub fn run_gpu_bench() -> (i64, String, f64) {
         return res;
     }
 
-    // Software fallback
     let t0 = Instant::now();
     let mut iters: u64 = 0;
     let mut acc: f64 = 0.0;

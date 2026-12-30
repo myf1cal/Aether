@@ -241,7 +241,7 @@ impl Canvas {
             let mut bmi = BITMAPINFO::default();
             bmi.bmiHeader.biSize = std::mem::size_of::<BITMAPINFOHEADER>() as u32;
             bmi.bmiHeader.biWidth = self.w;
-            bmi.bmiHeader.biHeight = -self.h; // top-down DIB
+            bmi.bmiHeader.biHeight = -self.h;
             bmi.bmiHeader.biPlanes = 1;
             bmi.bmiHeader.biBitCount = 32;
             bmi.bmiHeader.biCompression = BI_RGB.0;
@@ -254,7 +254,6 @@ impl Canvas {
                         bits_ptr as *mut u8,
                         (self.w * self.h * 4) as usize,
                     );
-                    // UpdateLayeredWindow expects premultiplied BGRA
                     for (src, out) in self
                         .rgba
                         .as_chunks::<4>()

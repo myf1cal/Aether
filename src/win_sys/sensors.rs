@@ -104,8 +104,6 @@ pub fn query_cpu_ctx_irq(logical_cores: usize) -> Option<(u64, u64)> {
     }
 }
 
-// Disk I/O Counters via IOCTL_DISK_PERFORMANCE
-
 pub fn query_disk_io() -> Option<DiskIoTotals> {
     use windows::core::PCWSTR;
     use windows::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
@@ -169,8 +167,6 @@ pub fn query_disk_io() -> Option<DiskIoTotals> {
         None
     }
 }
-
-// Active Network Interfaces (IPv4 + Link Speed)
 
 pub fn query_active_nics() -> BTreeMap<String, (String, u64)> {
     use windows::Win32::Foundation::ERROR_BUFFER_OVERFLOW;
@@ -241,8 +237,6 @@ pub fn query_active_nics() -> BTreeMap<String, (String, u64)> {
 
     result
 }
-
-// NVIDIA NVML Dynamic Loader (GPU Load %, VRAM, Temp, Fan, Power)
 
 #[repr(C)]
 #[derive(Default)]
@@ -711,8 +705,6 @@ impl WmiHwmClient {
         out
     }
 
-    /// Fallback: reads standard Windows ACPI ThermalZone performance counters (works on laptops
-    /// and ACPI-enabled boards without third-party apps). Auto-disables if empty/unsupported.
     pub fn query_windows_thermal_zone(&mut self) -> BTreeMap<String, f64> {
         use windows::core::{w, BSTR, VARIANT};
         use windows::Win32::System::Wmi::{
@@ -846,8 +838,6 @@ impl WmiHwmClient {
         None
     }
 
-    /// Queries physical storage drives (model, NVMe/SATA SSD/HDD type, health status, size,
-    /// and optional temperature/wear via Windows Storage WMI, with Win32_DiskDrive fallback).
     pub fn query_physical_disks() -> Vec<PhysicalDiskInfo> {
         use windows::core::{w, BSTR, VARIANT};
         use windows::Win32::System::Wmi::{
@@ -1252,8 +1242,6 @@ fn query_coretemp_shared_mem(out: &mut HwmSensors) -> bool {
     false
 }
 
-/// Queries live CPU/motherboard/fan/power sensors from running shared-memory providers
-/// (HWiNFO64, MSI Afterburner, Core Temp) with zero admin rights and negligible overhead.
 pub fn query_shared_mem_sensors() -> HwmSensors {
     let mut out = HwmSensors::default();
     if query_hwinfo_shared_mem(&mut out) {

@@ -643,7 +643,6 @@ fn draw_space_scan_progress(
     ui.painter()
         .rect_filled(fill_rect, Rounding::same(4.0), accent);
 
-    // Sliding highlight inside the progress bar so large folders (e.g. WinSxS) still show live motion
     let t = ui.input(|i| i.time) as f32;
     let pulse_x = bar_rect.left() + ((t * 0.55) % 1.0) * (fill_w - 28.0).max(1.0);
     let pulse_w = 28.0_f32.min(fill_w);

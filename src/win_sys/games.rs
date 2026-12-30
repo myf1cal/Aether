@@ -526,15 +526,11 @@ fn discover_epic_games() -> Vec<DiscoveredGame> {
     out
 }
 
-/// Discovers games previously launched on this PC (Windows GameConfigStore)
-/// plus installed Steam & Epic titles, returning deduplicated entries with real `.exe` paths.
 pub fn discover_pc_games() -> Vec<DiscoveredGame> {
     use windows::Win32::System::Registry::HKEY_CURRENT_USER;
 
     let mut by_exe: HashMap<String, DiscoveredGame> = HashMap::new();
 
-    // Scan Steam & Epic first for official game titles; keep install roots so
-    // GameConfigStore's real binary (e.g. *-Win64-Shipping.exe) can replace stubs.
     let mut store_roots: Vec<(String, String, String)> = Vec::new();
     for g in discover_steam_games()
         .into_iter()
@@ -562,7 +558,6 @@ pub fn discover_pc_games() -> Vec<DiscoveredGame> {
         by_exe.entry(g.exe_name.clone()).or_insert(g);
     }
 
-    // Windows GameConfigStore records games previously launched on this PC.
     const GCS_ROOT: &str = r"System\GameConfigStore\Children";
     for child in enum_reg_subkeys(HKEY_CURRENT_USER, GCS_ROOT) {
         let sub = format!(r"{}\{}", GCS_ROOT, child);
@@ -586,13 +581,11 @@ pub fn discover_pc_games() -> Vec<DiscoveredGame> {
         }
         let raw_title = read_reg_string_root(HKEY_CURRENT_USER, &sub, "TitleName");
 
-        // If already known from Steam/Epic under the exact same exe_name, refresh its path
         if let Some(existing) = by_exe.get_mut(&exe_name) {
             existing.exe_path = exe_path;
             continue;
         }
 
-        // Replace store stub if the launched binary lives inside the same game folder.
         let matched_store = store_roots
             .iter()
             .find(|(root_low, _, _)| path_low.starts_with(root_low.as_str()))
@@ -633,7 +626,6 @@ pub fn discover_pc_games() -> Vec<DiscoveredGame> {
     list
 }
 
-/// Extracts the real Windows `.exe` icon as unmultiplied RGBA8 `(width, height, pixels)`.
 #[cfg(windows)]
 pub fn extract_exe_icon_rgba(exe_path: &str) -> Option<(u32, u32, Vec<u8>)> {
     use std::ffi::c_void;
@@ -687,7 +679,7 @@ pub fn extract_exe_icon_rgba(exe_path: &str) -> Option<(u32, u32, Vec<u8>)> {
                 let mut bmi = BITMAPINFO::default();
                 bmi.bmiHeader.biSize = std::mem::size_of::<BITMAPINFOHEADER>() as u32;
                 bmi.bmiHeader.biWidth = w as i32;
-                bmi.bmiHeader.biHeight = -(h as i32); // top-down
+                bmi.bmiHeader.biHeight = -(h as i32);
                 bmi.bmiHeader.biPlanes = 1;
                 bmi.bmiHeader.biBitCount = 32;
                 bmi.bmiHeader.biCompression = BI_RGB.0;
@@ -762,8 +754,6 @@ pub fn extract_exe_icon_rgba(exe_path: &str) -> Option<(u32, u32, Vec<u8>)> {
     }
 }
 
-/// Returns PIDs of currently visible top-level windows that occupy an entire monitor
-/// (exclusive fullscreen or borderless fullscreen), excluding shell/desktop/cloaked windows.
 #[cfg(windows)]
 pub fn get_fullscreen_window_pids() -> HashSet<u32> {
     use windows::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
@@ -793,7 +783,6 @@ pub fn get_fullscreen_window_pids() -> HashSet<u32> {
             return BOOL(1);
         }
 
-        // Skip cloaked UWP/virtual-desktop background windows
         let mut cloaked: u32 = 0;
         let _ = DwmGetWindowAttribute(
             hwnd,
@@ -847,7 +836,6 @@ pub fn get_fullscreen_window_pids() -> HashSet<u32> {
         }
         let mon = mi.rcMonitor;
 
-        // Window must cover the full monitor (including taskbar area) AND not be a standard titled window
         let covers_monitor = rect.left <= mon.left + 2
             && rect.top <= mon.top + 2
             && rect.right >= mon.right - 2

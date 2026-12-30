@@ -1,8 +1,6 @@
 use crate::config::Theme;
 use egui::IconData;
 
-/// Signed distance from point (px, py) to rounded rectangle centered at (cx, cy)
-/// with half-extents (hx, hy) and corner radius r. Negative = inside.
 #[inline]
 fn sd_rounded_box(px: f32, py: f32, cx: f32, cy: f32, hx: f32, hy: f32, r: f32) -> f32 {
     let qx = (px - cx).abs() - hx + r;
@@ -12,7 +10,6 @@ fn sd_rounded_box(px: f32, py: f32, cx: f32, cy: f32, hx: f32, hy: f32, r: f32) 
     (ox * ox + oy * oy).sqrt() + qx.max(qy).min(0.0) - r
 }
 
-/// Distance from point (px, py) to line segment (ax, ay) -> (bx, by).
 #[inline]
 fn dist_segment(px: f32, py: f32, ax: f32, ay: f32, bx: f32, by: f32) -> f32 {
     let vx = bx - ax;
@@ -30,8 +27,6 @@ fn dist_segment(px: f32, py: f32, ax: f32, ay: f32, bx: f32, by: f32) -> f32 {
     (dx * dx + dy * dy).sqrt()
 }
 
-/// Procedurally renders the crisp anti-aliased Aether rounded-square gradient "A" icon
-/// at the given square resolution (e.g. 64 or 128), returning RGBA8 bytes.
 pub fn render_app_icon_rgba(theme: Theme, size: u32) -> Vec<u8> {
     let (ar, ag, ab) = theme.rgb();
     let top_r = ar as f32;
@@ -43,9 +38,8 @@ pub fn render_app_icon_rgba(theme: Theme, size: u32) -> Vec<u8> {
 
     let mut rgba = vec![0u8; (size * size * 4) as usize];
 
-    // Normalized 512x512 icon geometry
     let scale = 512.0 / size as f32;
-    let sub = 4; // 4x4 supersampling for anti-aliased edges
+    let sub = 4;
     let inv_sub = 1.0 / sub as f32;
     let inv_samples = 1.0 / (sub * sub) as f32;
 
@@ -54,8 +48,8 @@ pub fn render_app_icon_rgba(theme: Theme, size: u32) -> Vec<u8> {
     let center = 256.0_f32;
     let corner_r = 128.0_f32;
 
-    let r_leg = 21.0_f32; // half of stroke 42
-    let r_bar = 18.0_f32; // half of bar_w 36
+    let r_leg = 21.0_f32;
+    let r_bar = 18.0_f32;
 
     for y in 0..size {
         for x in 0..size {
@@ -142,7 +136,7 @@ pub fn create_win32_hicon(
         let mut bmi = BITMAPINFO::default();
         bmi.bmiHeader.biSize = std::mem::size_of::<BITMAPINFOHEADER>() as u32;
         bmi.bmiHeader.biWidth = w;
-        bmi.bmiHeader.biHeight = -h; // top-down DIB
+        bmi.bmiHeader.biHeight = -h;
         bmi.bmiHeader.biPlanes = 1;
         bmi.bmiHeader.biBitCount = 32;
         bmi.bmiHeader.biCompression = BI_RGB.0;
@@ -155,7 +149,6 @@ pub fn create_win32_hicon(
             return None;
         }
 
-        // Copy RGBA -> premultiplied BGRA for crisp Windows alpha blending
         let dst = std::slice::from_raw_parts_mut(bits_ptr as *mut u8, (size * size * 4) as usize);
         for i in (0..rgba.len()).step_by(4) {
             let r = rgba[i] as u32;

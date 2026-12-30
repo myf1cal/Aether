@@ -77,7 +77,6 @@ pub fn fmt_pts(n: i64, lang: Lang) -> String {
 pub fn tr(lang: Lang, key: &str) -> &'static str {
     match lang {
         Lang::EN => match key {
-            // Navigation
             "Overview" => "Home",
             "CPU" => "Processor",
             "Memory" => "Memory",
@@ -89,7 +88,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "Benchmark" => "Benchmark",
             "System" => "My PC",
             "Settings" => "Settings",
-            // Sidebar & chrome
             "always_on_top" => "Pin on Top",
             "mini_hud" => "HUD Overlay",
             "hud_on_badge" => "ON",
@@ -100,7 +98,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "autostart_label" => "Launch Aether on Windows startup",
             "autostart_tray_label" => "Start silently minimized to system tray",
             "hotkeys_label" => "Global hotkeys (Ctrl+Shift+A: Show/Hide · Ctrl+Shift+M: HUD Overlay)",
-            // Settings page
             "settings_ui_sec" => "Interface & Appearance",
             "theme_indigo" => "Indigo",
             "theme_emerald" => "Emerald",
@@ -140,7 +137,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "set_ping_disabled" => "Disabled in Settings",
             "btn_reset_settings" => "Reset All Settings to Default",
             "btn_settings_reset_done" => "Defaults restored!",
-            // Disk Health & Space Analyzer
             "disk_health_sec" => "Drive Health & Type",
             "disk_health_ok" => "Healthy",
             "disk_health_warn" => "Warning",
@@ -157,7 +153,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "disk_space_files" => "files",
             "disk_space_empty" => "Pick a drive above and click Scan Drive to see what uses the most storage.",
             "disk_space_open" => "Open",
-            // Gaming & Turbo Boost
             "gaming_turbo_sec" => "Pre-Game Turbo Boost",
             "turbo_idle_title" => "Ready for Gaming",
             "turbo_idle_sub" => "Trims background RAM, flushes DNS cache, and switches Windows to High Performance.",
@@ -198,7 +193,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "auto_gm_label" => "Auto Game Mode (trim RAM cache & relax polling in games)",
             "na" => "N/A",
             "unknown" => "Unknown",
-            // Human health banner & badges
             "mood_calm_title" => "All quiet & cool",
             "mood_calm_sub" => "Your PC is cruising effortlessly with plenty of headroom.",
             "mood_working_title" => "Active workload",
@@ -215,7 +209,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "badge_moderate" => "Moderate",
             "badge_heavy" => "Heavy",
             "quick_trim_now" => "Free RAM now",
-            // Section headers
             "sys_overview" => "Live Overview",
             "sys_pulse" => "System Snapshot",
             "proc_perf" => "Processor Load",
@@ -236,7 +229,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "os_specs" => "Windows & Session",
             "quick_tools" => "Quick Tools",
             "power_plan_sec" => "Windows Power Plan",
-            // Home cards & short prefixes
             "card_cpu" => "PROCESSOR",
             "card_ram" => "MEMORY",
             "card_gpu" => "GRAPHICS",
@@ -250,7 +242,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "vram_bar_label" => "VRAM",
             "max_short" => "Max",
             "per_sec" => "/s",
-            // Ping
             "ping_label" => "Ping (1.1.1.1)",
             "ping_excellent" => "Excellent",
             "ping_good" => "Good",
@@ -258,7 +249,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "ping_offline" => "Offline / blocked",
             "ping_measuring" => "Measuring...",
             "ping_tip" => "TCP round-trip latency to Cloudflare (1.1.1.1:443). Under 30 ms is great for gaming.",
-            // Processes page
             "procs_title" => "Active Processes",
             "procs_search_hint" => "Search app or process name...",
             "procs_sort_cpu" => "Sort: CPU",
@@ -274,7 +264,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "procs_btn_folder" => "Folder",
             "procs_empty" => "No matching processes found.",
             "procs_subtitle" => "Showing top active apps so you can spot what's slowing things down.",
-            // Power plans
             "pwr_saver" => "Power Saver",
             "pwr_balanced" => "Balanced",
             "pwr_high" => "High Performance",
@@ -282,7 +271,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "btn_copy_specs" => "Copy PC Summary",
             "btn_copied" => "Copied!",
             "btn_copy_tip" => "Copies your CPU, GPU, RAM, motherboard, OS, drives, and latest benchmark score to clipboard.",
-            // Benchmark
             "bench_title" => "PC Performance Test",
             "bench_results" => "Latest Results",
             "bench_avg_summary" => "All-Time Averages & Peaks",
@@ -312,7 +300,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "bench_lbl_disk" => "Disk",
             "bench_report_title" => "Aether Benchmark",
             "err_prefix" => "Error",
-            // Quick tools & disk cleanup modal
             "btn_trim_ram" => "Clean RAM Cache",
             "btn_trim_done" => "Freed",
             "btn_trim_tip" => "Unloads unused background app memory.\nBest used once before launching a heavy game (spamming it can cause brief stutters).",
@@ -330,7 +317,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "clean_btn_cancel" => "Cancel",
             "btn_reset_graphs" => "Reset Graphs & Peaks",
             "btn_reset_done" => "Cleared!",
-            // Tables & tooltips
             "cpu_temp" => "CPU Temp",
             "cpu_temp_tip" => "Processor temperature. 35–55°C idle and 60–85°C under gaming load is healthy.",
             "gpu_temp" => "Graphics Temp",
@@ -375,7 +361,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "tot_rec" => "Downloaded",
             "tot_sent" => "Uploaded",
             "pkts_io" => "Packets In / Out",
-            // My PC tab
             "hostname" => "PC Name",
             "os_name" => "Windows Version",
             "arch" => "Architecture",
@@ -405,7 +390,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             _ => "",
         },
         Lang::RU => match key {
-            // Навигация
             "Overview" => "Главная",
             "CPU" => "Процессор",
             "Memory" => "Память",
@@ -417,7 +401,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "Benchmark" => "Тест ПК",
             "System" => "Мой ПК",
             "Settings" => "Настройки",
-            // Боковая панель и интерфейс
             "always_on_top" => "Поверх окон",
             "mini_hud" => "Оверлей HUD",
             "hud_on_badge" => "ВКЛ",
@@ -428,7 +411,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "autostart_label" => "Запускать Aether вместе с Windows",
             "autostart_tray_label" => "Тихий старт сразу в системный трей",
             "hotkeys_label" => "Глобальные клавиши (Ctrl+Shift+A — окно · Ctrl+Shift+M — Оверлей HUD)",
-            // Вкладка Настройки
             "settings_ui_sec" => "Интерфейс и внешний вид",
             "theme_indigo" => "Индиго",
             "theme_emerald" => "Изумруд",
@@ -468,7 +450,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "set_ping_disabled" => "Отключено в настройках",
             "btn_reset_settings" => "Сбросить настройки по умолчанию",
             "btn_settings_reset_done" => "Настройки сброшены!",
-            // Здоровье дисков и анализатор места
             "disk_health_sec" => "Здоровье и тип накопителей",
             "disk_health_ok" => "Исправен",
             "disk_health_warn" => "Внимание",
@@ -485,7 +466,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "disk_space_files" => "файлов",
             "disk_space_empty" => "Выбери диск выше и нажми «Просканировать», чтобы найти самые тяжёлые папки.",
             "disk_space_open" => "Открыть",
-            // Игры и Турбо-буст
             "gaming_turbo_sec" => "Турбо перед игрой",
             "turbo_idle_title" => "Готов к запуску игры",
             "turbo_idle_sub" => "Очистит кэш ОЗУ, сбросит DNS и переключит Windows на «Высокую мощность».",
@@ -526,7 +506,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "auto_gm_label" => "Автоматический игровой режим (освобождает кэш ОЗУ и экономит ресурсы в играх)",
             "na" => "Н/Д",
             "unknown" => "Неизвестно",
-            // Живая строка состояния на Главной
             "mood_calm_title" => "Всё спокойно и прохладно",
             "mood_calm_sub" => "Компьютер работает ровно, ресурсов с большим запасом.",
             "mood_working_title" => "Обычная рабочая нагрузка",
@@ -543,7 +522,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "badge_moderate" => "Средне",
             "badge_heavy" => "Нагрузка",
             "quick_trim_now" => "Освободить ОЗУ",
-            // Заголовки секций
             "sys_overview" => "Состояние системы",
             "sys_pulse" => "Краткая сводка",
             "proc_perf" => "Нагрузка на процессор",
@@ -564,7 +542,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "os_specs" => "Система и сеанс",
             "quick_tools" => "Быстрые действия",
             "power_plan_sec" => "Схема электропитания Windows",
-            // Карточки и префиксы
             "card_cpu" => "ПРОЦЕССОР",
             "card_ram" => "ПАМЯТЬ",
             "card_gpu" => "ВИДЕОКАРТА",
@@ -578,7 +555,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "vram_bar_label" => "Видеопамять",
             "max_short" => "Макс",
             "per_sec" => "/с",
-            // Пинг
             "ping_label" => "Пинг сети (1.1.1.1)",
             "ping_excellent" => "Отличный",
             "ping_good" => "Хороший",
@@ -586,7 +562,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "ping_offline" => "Нет отклика",
             "ping_measuring" => "Замеряем...",
             "ping_tip" => "Задержка TCP-подключения до Cloudflare (1.1.1.1:443). До 30 мс — идеально для онлайн-игр.",
-            // Вкладка Процессы
             "procs_title" => "Активные процессы",
             "procs_search_hint" => "Поиск по названию программы...",
             "procs_sort_cpu" => "По ЦП",
@@ -602,7 +577,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "procs_btn_folder" => "Папка",
             "procs_empty" => "Подходящих процессов не найдено.",
             "procs_subtitle" => "Топ активных программ — сразу видно, что нагружает процессор или занимает память.",
-            // Схемы питания
             "pwr_saver" => "Экономия энергии",
             "pwr_balanced" => "Сбалансированная",
             "pwr_high" => "Высокая мощность",
@@ -610,7 +584,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "btn_copy_specs" => "Скопировать конфиг ПК",
             "btn_copied" => "Скопировано!",
             "btn_copy_tip" => "Копирует в буфер красивую сводку: процессор, видеокарту, ОЗУ, плату, Windows, диски и балл теста.",
-            // Бенчмарк
             "bench_title" => "Тест производительности ПК",
             "bench_results" => "Результаты последнего прогона",
             "bench_avg_summary" => "Средние значения и рекорды",
@@ -640,7 +613,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "bench_lbl_disk" => "Диск",
             "bench_report_title" => "Тест Aether",
             "err_prefix" => "Ошибка",
-            // Быстрые действия и модалка очистки
             "btn_trim_ram" => "Очистить кэш памяти",
             "btn_trim_done" => "Освобождено",
             "btn_trim_tip" => "Выгружает неиспользуемую память фоновых программ.\nЛучше нажимать один раз перед тяжёлой игрой — частое нажатие может вызывать кратковременные микрофризы.",
@@ -658,7 +630,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "clean_btn_cancel" => "Отмена",
             "btn_reset_graphs" => "Сбросить графики и пики",
             "btn_reset_done" => "Сброшено!",
-            // Таблицы и подсказки
             "cpu_temp" => "Температура процессора",
             "cpu_temp_tip" => "Нагрев процессора. 35–55°C в покое и 60–85°C в играх — отличная норма.",
             "gpu_temp" => "Температура видеокарты",
@@ -703,7 +674,6 @@ pub fn tr(lang: Lang, key: &str) -> &'static str {
             "tot_rec" => "Скачано",
             "tot_sent" => "Отдано",
             "pkts_io" => "Пакеты (вход / выход)",
-            // Вкладка Мой ПК
             "hostname" => "Имя компьютера",
             "os_name" => "Версия Windows",
             "arch" => "Архитектура",
