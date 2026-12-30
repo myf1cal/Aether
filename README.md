@@ -7,7 +7,6 @@
 <br /><br />
 
 [![Release](https://img.shields.io/github/v/release/myf1cal/Aether?style=flat-square&logo=github&color=6366f1)](https://github.com/myf1cal/Aether/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/myf1cal/Aether/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/myf1cal/Aether/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/myf1cal/Aether?style=flat-square&color=34d399)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/myf1cal/Aether/total?style=flat-square&color=38bdf8)](https://github.com/myf1cal/Aether/releases)
 [![Last Commit](https://img.shields.io/github/last-commit/myf1cal/Aether?style=flat-square&color=6366f1)](https://github.com/myf1cal/Aether/commits/main)
